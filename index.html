@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Local Business Audit Tool | Get More Customers Online</title>
+<meta name="description" content="Free audit for restaurants, salons, clinics, shops and local businesses. Check Google profile, reviews, website, WhatsApp, booking and social media score in 2 minutes.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#070b16;color:#eef2ff;line-height:1.7}
+.hero{padding:75px 5%;text-align:center;background:linear-gradient(rgba(5,10,25,.82),rgba(5,10,25,.92)),url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2000&auto=format&fit=crop') center/cover}
+.hero h1{font-size:48px;line-height:1.15;max-width:900px;margin:auto}
+.hero h1 span{color:#00e676}
+.hero p{max-width:800px;margin:20px auto;color:#dbeafe;font-size:18px}
+.wrap{max-width:1000px;margin:auto;padding:50px 5%}
+.card{background:#0d1528;border:1px solid #1e293b;border-radius:20px;padding:28px;margin:20px 0}
+label{font-weight:bold;display:block;margin-top:16px}
+input,select{width:100%;padding:14px;margin-top:7px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff}
+.q{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid #1e293b}
+.q select{width:170px;flex-shrink:0}
+button{width:100%;padding:17px;border:0;border-radius:12px;background:#00c853;color:#fff;font-size:18px;font-weight:900;cursor:pointer;margin-top:25px}
+.result{display:none;text-align:center}
+.score{font-size:76px;font-weight:900;color:#00e676;line-height:1}
+.bar{height:22px;background:#1e293b;border-radius:30px;overflow:hidden;margin:22px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ff444f,#ffb300,#00c853);transition:1s}
+.fix{text-align:left;background:#020617;border:1px solid #1e293b;border-radius:14px;padding:20px;margin:15px 0}
+.btn{display:inline-block;background:#25d366;color:#fff;padding:16px 28px;border-radius:12px;font-weight:900;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.small{color:#94a3b8;font-size:14px}
+@media(max-width:700px){.hero h1{font-size:36px}.q{flex-direction:column;align-items:flex-start}.q select{width:100%}}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>Free Local Business Audit: <span>Why Customers Are Not Finding You</span></h1>
+<p>Answer 12 questions in 2 minutes. Get your online score out of 100 and exact fixes for Google, reviews, website, WhatsApp, booking and social media.</p>
+</section>
+<div class="wrap">
+<div class="card">
+<h2>Your Business</h2>
+<label>Business Name</label><input id="biz" placeholder="Example: Taste House Restaurant">
+<label>Business Type</label>
+<select id="type"><option>Restaurant / Cafe</option><option>Salon / Barbershop</option><option>Clinic / Dental</option><option>Shop / Boutique</option><option>Hotel / Guest House</option><option>Repair / Home Service</option><option>Other Local Business</option></select>
+<label>City / Country</label><input id="city" placeholder="Example: Nairobi, Kenya">
+</div>
+<div class="card" id="questions"><h2>Audit Questions</h2><p class="small">Choose Yes, Partially, or No for each item.</p></div>
+<button onclick="audit()">Get My Free Score</button>
+<div class="card result" id="result">
+<h2 id="rtitle">Your Score</h2>
+<div class="score" id="score">0/100</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="verdict"></p>
+<div id="fixes"></div>
+<a class="btn" id="wa" target="_blank">Fix My Business On WhatsApp</a>
+<p class="small">Free consultation. Website, Google reviews, WhatsApp booking and AI chatbot setup available.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Google Profile</h3><p>Customers search Google Maps before visiting. Wrong hours, no photos and few reviews send them to competitor.</p></div>
+<div class="card"><h3>WhatsApp Booking</h3><p>Customer wants fast answer. One tap WhatsApp with ready message increases enquiries and bookings.</p></div>
+<div class="card"><h3>Website + Chatbot</h3><p>Website shows prices and trust. AI chatbot answers menu, location and booking questions 24/7.</p></div>
+</div>
+</div>
+<script>
+const qs=[
+["Google Business Profile is claimed and verified","Claim and verify Google Business Profile, add correct category, hours, phone and location pin."],
+["You have 50+ Google reviews","Start review system: QR poster in shop + WhatsApp review request after every service."],
+["Your Google rating is 4.5 stars or higher","Reply to every review, fix repeated complaints, ask happy customers first."],
+["Google profile has 20+ real photos","Upload storefront, inside, team, products/menu and customer experience photos weekly."],
+["You have a fast mobile website","Build mobile website with services, prices, photos, map and WhatsApp button."],
+["Website shows prices or menu","Add clear price list/menu. Hidden prices make customers leave and ask competitor."],
+["WhatsApp button is easy to find online","Add floating WhatsApp button with pre-written booking/order message."],
+["Customers can book or order online","Add booking/order form that sends details directly to WhatsApp."],
+["You reply to enquiries within 5 minutes","Add AI chatbot and missed-call text-back so no lead waits."],
+["Instagram/Facebook profile has link and location","Add bio, location, opening hours, WhatsApp link and weekly customer posts."],
+["You post offers or customer results weekly","Post before/after, menu, testimonials and limited offers every week."],
+["You collect customer phone numbers for follow-up","Collect contacts with permission and send review, offer and reminder messages."]
+];
+const box=document.getElementById('questions');
+qs.forEach((q,i)=>{box.innerHTML+=`<div class="q"><div><b>${i+1}. ${q[0]}</b></div><select id="q${i}"><option value="0">No</option><option value="4">Partially</option><option value="8.33">Yes</option></select></div>`;});
+function audit(){
+let total=0,fixes=[];
+qs.forEach((q,i)=>{let v=parseFloat(document.getElementById('q'+i).value);total+=v;if(v<8.33)fixes.push(q[1])});
+let score=Math.round(total);
+let biz=document.getElementById('biz').value||'Your Business';
+let type=document.getElementById('type').value;
+let city=document.getElementById('city').value;
+document.getElementById('result').style.display='block';
+document.getElementById('rtitle').innerText=biz+' Online Score';
+document.getElementById('score').innerText=score+'/100';
+document.getElementById('fill').style.width=score+'%';
+document.getElementById('verdict').innerText=score>=80?'Strong online presence. Focus on reviews, chatbot and follow-up to beat competitors.':score>=50?'You are visible, but leaks are sending customers to competitors. Fix items below first.':'Customers are struggling to find and trust you online. These fixes can bring more calls, bookings and orders.';
+document.getElementById('fixes').innerHTML='<h3>Your Priority Fixes</h3>'+fixes.slice(0,7).map((f,i)=>`<div class="fix"><b>${i+1}. Fix:</b> ${f}</div>`).join('');
+let msg=`Hello, I did free business audit. My business is ${biz}, ${type} in ${city}. My score is ${score}/100. I want help fixing my Google, website, WhatsApp and reviews.`;
+document.getElementById('wa').href='https://wa.me/254100573470?text='+encodeURIComponent(msg);
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
